@@ -1,2 +1,5 @@
+pypdf
+psycopg[binary]
+openpyxl
 pytest
 reportlab

@@ -16,7 +16,7 @@ Total: 181.50"""
 
 SAMPLES = {
     "valid.pdf": GOOD,
-    "duplicate.pdf": GOOD,
+    "valid_resent.pdf": GOOD,  # duplicate of valid.pdf
     "wrong_total.pdf": GOOD.replace("INV-001", "INV-002").replace("Total: 181.50", "Total: 200.00"),
     "missing_vendor.pdf": GOOD.replace("INV-001", "INV-003").replace("Vendor: Acme Supplies\n", ""),
 }

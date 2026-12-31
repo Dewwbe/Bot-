@@ -1,6 +1,6 @@
 """Parse the text of a PDF invoice into JSON.
 
-UiPath reads the PDF, saves the text to a file, then runs:
+Used by pipeline.py. It can also be run on a text file:
     python src/parse_invoice.py path/to/invoice.txt
 
 Exit code 0 = valid, 2 = business exception. Any other code = system error.
@@ -8,6 +8,7 @@ Exit code 0 = valid, 2 = business exception. Any other code = system error.
 import json
 import re
 import sys
+from datetime import date
 from decimal import Decimal
 
 TOLERANCE = Decimal("0.01")
@@ -36,6 +37,12 @@ def parse(text):
         data[name] = match.group(1).strip() if match else None
         if not match:
             errors.append(f"missing field: {name}")
+
+    if data["invoice_date"]:
+        try:
+            date.fromisoformat(data["invoice_date"])
+        except ValueError:
+            errors.append(f"invalid date: {data['invoice_date']}")
 
     data["lines"] = [
         {"description": d.strip(), "quantity": int(q), "unit_price": str(money(p)), "amount": str(money(a))}
